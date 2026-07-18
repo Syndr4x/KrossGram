@@ -1,72 +1,42 @@
-# Nagram X
-[![Crowdin](https://badges.crowdin.net/NagramX/localized.svg)](https://crowdin.com/project/NagramX)  
-A variant of [Nagram](https://github.com/NextAlone/Nagram) with additional features.
+# KrossGram
 
-## Download
+KrossGram — настраиваемый Android-клиент Telegram с лисьим чёрно-оранжевым оформлением, основанный на [NagramX](https://github.com/risin42/NagramX).
 
-Latest versions are available through:
-* [Telegram Channel](https://t.me/NagramX) (Latest Beta)
-* [GitHub Actions](https://github.com/risin42/NagramX/actions/workflows/staging.yml) (CI Artifacts)
-* [GitHub Releases](https://github.com/risin42/NagramX/releases) (Latest Stable)
+> Проект находится на ранней стадии разработки. Текущая публичная сборка подписана debug-ключом и предназначена для тестирования.
 
-## Verify APK
+## Скачать
 
-Official APKs use the following Android signing certificate:
+Готовые APK публикуются в разделе [GitHub Releases](https://github.com/Syndr4x/KrossGram/releases).
 
-* Package name: `nu.gpu.nagram` / `nu.gpu.nagramx` (base version)
-* SHA-256: `0D:51:91:56:E8:0C:91:8C:28:C4:80:BF:D1:3F:31:6A:3B:3B:F7:22:DB:53:2F:AB:74:66:0E:C8:E5:C5:06:A1`
+Текущая сборка:
 
-## Compilation Guide
+- Android 8.1 и новее;
+- только устройства `arm64-v8a`;
+- независимый пакет `com.krossgram.messenger.debug`;
+- версия `12.8.1-krossgram-debug`.
 
-1. Obtain API credentials (`TELEGRAM_APP_ID` and `TELEGRAM_APP_HASH`) from [Telegram Developer Portal](https://my.telegram.org/auth). Create `local.properties` in the project root with:
+Перед установкой Android может попросить разрешить установку приложений из выбранного браузера или файлового менеджера.
 
-   ```properties
-   TELEGRAM_APP_ID=<your_telegram_app_id>
-   TELEGRAM_APP_HASH=<your_telegram_app_hash>
-   ```
+## Возможности
 
-2. For APK signing: Replace `release.keystore` with your keystore and add signing configuration to `local.properties`:
+- отдельное название, пакет и лисья иконка KrossGram;
+- чёрно-оранжевая тема по умолчанию;
+- отдельный экран «Настройки KrossGram»;
+- локальная архитектура для настроек внешнего вида, чатов, приватности и экспериментальных функций;
+- функции и совместимость базового проекта NagramX.
 
-   ```properties
-   KEYSTORE_PASS=<your_keystore_password>
-   ALIAS_NAME=<your_alias_name>
-   ALIAS_PASS=<your_alias_password>
-   ```
+## Темы
 
-3. For FCM support: Replace `TMessagesProj/google-services.json` with your own configuration file.
+Лисья тема включена по умолчанию, но не зафиксирована навсегда. Пользователь может выбрать другую встроенную тему, создать свою или импортировать тему через обычные настройки оформления Telegram/KrossGram.
 
-4. Open the project in Android Studio to start building.
+## Сборка из исходников
 
-## GitHub Actions Build
+Подробная проверенная инструкция находится в [BUILDING_KROSSGRAM.md](BUILDING_KROSSGRAM.md).
 
-1. Replace `TMessagesProj/release.keystore` with your keystore file.
+Для собственной сборки нужны личные Telegram `api_id` и `api_hash` из [Telegram Developer Portal](https://my.telegram.org/apps). Они задаются только в локальном `local.properties`, который исключён из Git.
 
-2. Configure `local.properties` with the following:
+## Лицензия и благодарности
 
-   ```properties
-   KEYSTORE_PASS=<your_keystore_password>
-   ALIAS_NAME=<your_alias_name>
-   ALIAS_PASS=<your_alias_password>
-   TELEGRAM_APP_ID=<your_telegram_app_id>
-   TELEGRAM_APP_HASH=<your_telegram_app_hash>
-   ```
+KrossGram распространяется по лицензии [GNU GPL v3](LICENSE). Проект основан на NagramX и сохраняет уведомления об авторах и лицензировании исходного проекта.
 
-   Base64 encode the contents of this file.
-
-3. Configure GitHub Action secrets:
-   - `LOCAL_PROPERTIES`: Base64-encoded content from step 2
-   - `HELPER_BOT_TOKEN`: Telegram bot token from [@Botfather](https://t.me/Botfather) (e.g., `1111:abcd`)
-   - `HELPER_BOT_TARGET`: Primary Telegram chat ID (e.g., `777000`)
-   - `HELPER_BOT_CANARY_TARGET`: Chat ID for test builds and metadata (can match `HELPER_BOT_TARGET`)
-
-4. Trigger the Release Build workflow.
-
-## Acknowledgments
-
-- [AyuGram](https://github.com/AyuGram/AyuGram4A)
-- [Cherrygram](https://github.com/arsLan4k1390/Cherrygram)
-- [Dr4iv3rNope](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram)
-- [exteraGram](https://github.com/exteraSquad/exteraGram)
-- [Nagram](https://github.com/NextAlone/Nagram)
-- [Nekogram](https://github.com/Nekogram/Nekogram)
-- [OctoGram](https://github.com/OctoGramApp/OctoGram)
+Благодарности: [NagramX](https://github.com/risin42/NagramX), [Nagram](https://github.com/NextAlone/Nagram), AyuGram, Cherrygram, exteraGram, Nekogram и другим авторам, указанным в исходном проекте.
