@@ -9,18 +9,18 @@ KrossGram — настраиваемый Android-клиент Telegram с лис
 
 Текущий проверенный выпуск:
 
-[Скачать KrossGram 12.8.1 для ARM64](https://github.com/Syndr4x/KrossGram/releases/download/v12.8.1-krossgram.1/KrossGram-v12.8.1-1254-arm64-v8a.apk)
+[Скачать KrossGram 12.8.1 для ARM64](https://github.com/Syndr4x/KrossGram/releases/download/v12.8.1-krossgram.2/KrossGram-v12.8.1-1255-arm64-v8a.apk)
 
 Страница выпуска с описанием и проверочными данными:
-[KrossGram 12.8.1 Public Release 1](https://github.com/Syndr4x/KrossGram/releases/tag/v12.8.1-krossgram.1).
+[KrossGram 12.8.1 Public Release 2](https://github.com/Syndr4x/KrossGram/releases/tag/v12.8.1-krossgram.2).
 
 Текущая сборка:
 
 - Android 8.1 и новее;
 - только устройства `arm64-v8a`;
 - независимый package `com.krossgram.messenger`;
-- версия `12.8.1 (1254)`;
-- APK SHA-256: `02D2C4727B19C428F05FABCB99224D0743634C22F38ECC763CFC47080EA800F5`.
+- версия `12.8.1 (1255)`;
+- APK SHA-256: `0B325ED92A1A0208B3C701A0B5DC949366BA82365F871A249B7FEEB841AB11DF`.
 
 Перед установкой Android может попросить разрешить установку приложений из выбранного браузера или файлового менеджера.
 
@@ -30,10 +30,13 @@ KrossGram — настраиваемый Android-клиент Telegram с лис
 - чёрно-оранжевая тема по умолчанию;
 - отдельный экран «Настройки KrossGram»;
 - настройки внешнего вида, чатов и обычной кастомизации;
+- опциональный Ghost Mode и расширенные настройки сетевых статусов;
+- опциональное локальное сохранение удалённых сообщений и истории правок;
+- опциональная локальная история last seen;
 - функции и совместимость базового проекта NagramX.
 
-Публичная release-сборка не содержит активного Ghost Mode, не блокирует статусы
-прочтения/online и не сохраняет удалённые сообщения или историю правок.
+Экспериментальные функции приватности и локального сохранения выключены по
+умолчанию и включаются пользователем в настройках KrossGram.
 
 ## Безопасность
 

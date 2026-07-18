@@ -355,7 +355,7 @@ C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1254)
 активен, activity стала `topResumedActivity`, а установленные package flags не
 содержат `DEBUGGABLE`. Debug-пакет и его данные при этом сохранены отдельно.
 
-## Публичная API-конфигурация и release-политика
+## Публичная API-конфигурация и release-политика версии 1254 (заменена версией 1255)
 
 Для публичного APK настроены отдельные Telegram API-реквизиты. Они находятся
 только в игнорируемом `local.properties`: исходный код, Git diff и журналы
@@ -401,3 +401,43 @@ C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1254)
 `LaunchActivity` стала `ResumedActivity`, а package flags не содержат
 `DEBUGGABLE`. Установленный `base.apk` извлечён с устройства; его размер и
 SHA-256 полностью совпадают с локальным release APK.
+
+## Возврат расширенных настроек в release 1255
+
+В версии `1255` убрана принудительная release-блокировка экспериментальных
+настроек. В обычном интерфейсе снова доступны Ghost Mode, сохранение удалённых
+сообщений, история правок и локальный last seen. Значения по умолчанию остаются
+безопасными: сохранение и Ghost Mode выключены, пока пользователь явно не изменит
+соответствующие переключатели.
+
+Номер Android-сборки повышен с `1254` до `1255`, поэтому APK устанавливается как
+обновление поверх предыдущего официального пакета с сохранением данных.
+
+Полная подписанная ARM64 release-сборка завершилась:
+
+```text
+BUILD SUCCESSFUL in 26m 9s
+51 actionable tasks: 19 executed, 32 up-to-date
+```
+
+Журнал находится вне репозитория:
+`C:\Dev\BuildLogs\krossgram-1255-feature-restore-release.log`.
+
+Проверенный APK:
+
+```text
+C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1255)-arm64-v8a.apk
+```
+
+- Размер: `52 440 773` байта.
+- SHA-256: `0B325ED92A1A0208B3C701A0B5DC949366BA82365F871A249B7FEEB841AB11DF`.
+- Package: `com.krossgram.messenger`, версия `12.8.1 (1255)`, ABI `arm64-v8a`.
+- Подпись: APK Signature Scheme v2, прежний RSA-4096 сертификат KrossGram.
+- `zipalign`: `Verification successful`.
+- Manifest сохраняет `allowBackup=false`, `usesCleartextTraffic=false` и не
+  содержит флаг `DEBUGGABLE`.
+
+Обновление на физическом Xiaomi `2510ERA8BG` завершилось строкой `Success`.
+Холодный запуск вернул `Status: ok`, версия установленного пакета — `1255`,
+`LaunchActivity` стала `ResumedActivity`. Извлечённый с устройства `base.apk`
+полностью совпал с локальным APK по размеру и SHA-256.

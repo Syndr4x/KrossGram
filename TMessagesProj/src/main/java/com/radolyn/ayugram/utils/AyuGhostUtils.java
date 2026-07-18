@@ -1,7 +1,6 @@
 package com.radolyn.ayugram.utils;
 
 import org.telegram.messenger.DialogObject;
-import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
@@ -139,9 +138,6 @@ public class AyuGhostUtils {
     }
 
     public static void performStatusRequest(Boolean offline) {
-        if (BuildVars.PUBLIC_DISTRIBUTION) {
-            return;
-        }
         TL_account.updateStatus offlineRequest = new TL_account.updateStatus();
         offlineRequest.offline = offline;
 
@@ -149,9 +145,6 @@ public class AyuGhostUtils {
     }
 
     public static InterceptResult interceptRequest(TLObject object, RequestDelegate onCompleteOrig) {
-        if (BuildVars.PUBLIC_DISTRIBUTION) {
-            return InterceptResult.Proceed(onCompleteOrig);
-        }
         Long dialogId = extractDialogId(object);
         boolean readExcluded = dialogId != null && AyuGhostPreferences.getGhostModeReadExclusion(dialogId);
         boolean typingExcluded = dialogId != null && AyuGhostPreferences.getGhostModeTypingExclusion(dialogId);

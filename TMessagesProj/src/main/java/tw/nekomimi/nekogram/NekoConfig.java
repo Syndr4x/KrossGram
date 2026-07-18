@@ -17,7 +17,6 @@ import android.util.Pair;
 import com.radolyn.ayugram.utils.AyuGhostUtils;
 
 import org.telegram.messenger.ApplicationLoader;
-import org.telegram.messenger.BuildVars;
 
 import java.io.ByteArrayInputStream;
 import java.io.ObjectInputStream;
@@ -294,9 +293,6 @@ public class NekoConfig {
 
     // --- Ghost Mode ---
     public static boolean isGhostModeActive() {
-        if (BuildVars.PUBLIC_DISTRIBUTION) {
-            return false;
-        }
         for (Pair<ConfigItem, ConfigItem> pair : ghostToggleItems) {
             ConfigItem item = pair.first;
             ConfigItem lockedItem = pair.second;
@@ -313,9 +309,6 @@ public class NekoConfig {
     }
 
     public static void setGhostMode(boolean enabled) {
-        if (BuildVars.PUBLIC_DISTRIBUTION) {
-            return;
-        }
         for (Pair<ConfigItem, ConfigItem> pair : ghostToggleItems) {
             ConfigItem item = pair.first;
             ConfigItem lockedItem = pair.second;
@@ -327,9 +320,6 @@ public class NekoConfig {
     }
 
     public static void toggleGhostMode() {
-        if (BuildVars.PUBLIC_DISTRIBUTION) {
-            return;
-        }
         boolean newState = !isGhostModeActive();
         setGhostMode(newState);
 
