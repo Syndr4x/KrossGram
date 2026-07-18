@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.R;
+import org.telegram.messenger.BuildVars;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
@@ -30,9 +31,9 @@ public class KrossGramPrivacy extends BaseNekoSettingsActivity {
     @Override
     protected void updateRows() {
         super.updateRows();
-        ghostModeRow = addRow();
+        ghostModeRow = BuildVars.PUBLIC_DISTRIBUTION ? -1 : addRow();
         passcodeRow = PasscodeHelper.isSettingsHidden() ? -1 : addRow();
-        localHistoryRow = addRow();
+        localHistoryRow = BuildVars.PUBLIC_DISTRIBUTION ? -1 : addRow();
         privacyInfoRow = addRow();
     }
 

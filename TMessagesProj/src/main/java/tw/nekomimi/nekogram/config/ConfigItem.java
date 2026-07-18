@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 import android.util.Base64;
 
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.BuildVars;
 
 import java.io.ByteArrayOutputStream;
 import java.io.ObjectOutputStream;
@@ -45,7 +46,24 @@ public class ConfigItem {
     // Read config
 
     public boolean Bool() {
-        return (boolean) value;
+        boolean configuredValue = (boolean) value;
+        if (!BuildVars.PUBLIC_DISTRIBUTION) {
+            return configuredValue;
+        }
+        return switch (key) {
+            case "sendReadMessagePackets",
+                 "sendReadStoriesPackets",
+                 "sendOnlinePackets",
+                 "sendUploadProgress" -> true;
+            case "sendOfflinePacketAfterOnline",
+                 "markReadAfterSend",
+                 "showGhostInDrawer",
+                 "showGhostModeStatus",
+                 "EnableSaveDeletedMessages",
+                 "EnableSaveEditsHistory",
+                 "SaveLocalLastSeen" -> false;
+            default -> configuredValue;
+        };
     }
 
     public int Int() {

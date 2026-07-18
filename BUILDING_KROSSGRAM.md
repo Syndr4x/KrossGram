@@ -354,3 +354,50 @@ C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1254)
 `Success`. Холодный запуск `LaunchActivity` вернул `Status: ok`; процесс остался
 активен, activity стала `topResumedActivity`, а установленные package flags не
 содержат `DEBUGGABLE`. Debug-пакет и его данные при этом сохранены отдельно.
+
+## Публичная API-конфигурация и release-политика
+
+Для публичного APK настроены отдельные Telegram API-реквизиты. Они находятся
+только в игнорируемом `local.properties`: исходный код, Git diff и журналы
+сборки значений не содержат. Задача `generateReleaseBuildConfig` выполнилась
+заново; локальная проверка подтвердила совпадение новых значений без их вывода.
+В DEX нового APK найден только новый API hash, предыдущая конфигурация
+отсутствует.
+
+Release-сборка использует принудительную политику публичного распространения:
+
+- MTProto-запросы прочтения, просмотра, набора текста и online не блокируются;
+- Ghost Mode не может быть включён импортом настроек или через скрытую точку входа;
+- сохранение удалённых сообщений, истории правок и local last seen отключено;
+- соответствующие разделы удалены из release-интерфейса;
+- debug-сборка остаётся отдельной средой разработки и не распространяется.
+
+Полная подписанная ARM64 release-сборка завершилась:
+
+```text
+BUILD SUCCESSFUL in 17m 43s
+51 actionable tasks: 11 executed, 40 up-to-date
+```
+
+Журнал находится вне репозитория:
+`C:\Dev\BuildLogs\krossgram-public-api-release-assemble.log`.
+
+Итоговый публичный APK:
+
+```text
+C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1254)-arm64-v8a.apk
+```
+
+- Размер: `52 440 393` байта.
+- SHA-256: `02D2C4727B19C428F05FABCB99224D0743634C22F38ECC763CFC47080EA800F5`.
+- Package: `com.krossgram.messenger`, версия `12.8.1 (1254)`, ABI `arm64-v8a`.
+- `zipalign`: `Verification successful`.
+- Подпись: APK Signature Scheme v2, один RSA-4096 сертификат KrossGram.
+- Manifest и network policy повторно подтверждают запрет backup, debug и cleartext.
+- Signing-пароли и локальные файлы секретов отсутствуют в APK и журнале.
+
+Обновление на физическом Xiaomi завершилось строкой `Success`. Холодный запуск
+вернул `Status: ok`, процесс `com.krossgram.messenger` остался активен,
+`LaunchActivity` стала `ResumedActivity`, а package flags не содержат
+`DEBUGGABLE`. Установленный `base.apk` извлечён с устройства; его размер и
+SHA-256 полностью совпадают с локальным release APK.

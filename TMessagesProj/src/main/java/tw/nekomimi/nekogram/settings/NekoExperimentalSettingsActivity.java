@@ -25,6 +25,7 @@ import com.radolyn.ayugram.messages.AyuMessagesController;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
@@ -195,19 +196,38 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
     private final AbstractConfigCell dividerPangu = cellGroup.appendCell(new ConfigCellDivider());
 
     public NekoExperimentalSettingsActivity() {
-        if (NaConfig.INSTANCE.getUseDeletedIcon().Bool()) {
-            cellGroup.rows.remove(customDeletedMarkRow);
-        }
-        if (!NaConfig.INSTANCE.getSaveDeletedMessageForBotUser().Bool()) {
-            cellGroup.rows.remove(saveDeletedMessageInBotChatRow);
+        if (BuildVars.PUBLIC_DISTRIBUTION) {
+            cellGroup.rows.removeAll(Arrays.asList(
+                    headerAyuMoments,
+                    ghostModeRow,
+                    regexFiltersEnabledRow,
+                    saveLastSeenRow,
+                    enableSaveDeletedMessagesRow,
+                    enableSaveEditsHistoryRow,
+                    messageSavingSaveMediaRow,
+                    saveDeletedMessageForBotsUserRow,
+                    saveDeletedMessageInBotChatRow,
+                    translucentDeletedMessagesRow,
+                    useDeletedIconRow,
+                    customDeletedMarkRow,
+                    clearMessageDatabaseRow,
+                    dividerAyuMoments
+            ));
+        } else {
+            if (NaConfig.INSTANCE.getUseDeletedIcon().Bool()) {
+                cellGroup.rows.remove(customDeletedMarkRow);
+            }
+            if (!NaConfig.INSTANCE.getSaveDeletedMessageForBotUser().Bool()) {
+                cellGroup.rows.remove(saveDeletedMessageInBotChatRow);
+            }
+            checkUseDeletedIconRows();
+            checkSaveBotMsgRows();
+            checkSaveDeletedRows();
         }
         if (NaConfig.INSTANCE.getBackAnimationStyle().Int() != ActionBarLayout.BACK_ANIMATION_SPRING) {
             cellGroup.rows.remove(springAnimationCrossfadeRow);
         }
         checkStoriesRows();
-        checkUseDeletedIconRows();
-        checkSaveBotMsgRows();
-        checkSaveDeletedRows();
         addRowsToMap(cellGroup);
     }
 

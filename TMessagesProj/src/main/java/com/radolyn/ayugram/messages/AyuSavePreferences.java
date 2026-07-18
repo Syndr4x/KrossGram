@@ -11,6 +11,7 @@ package com.radolyn.ayugram.messages;
 
 
 import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.UserConfig;
@@ -75,6 +76,9 @@ public class AyuSavePreferences {
     }
 
     public static boolean saveDeletedMessageFor(int accountId, long dialogId, long userId) {
+        if (BuildVars.PUBLIC_DISTRIBUTION) {
+            return false;
+        }
         if (!NaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
             return false;
         }
