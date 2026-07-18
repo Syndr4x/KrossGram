@@ -2053,7 +2053,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     LocaleController.getString(R.string.DebugSendLogs)
                 }, (di, b) -> {
                     if (b == 0) {
-                        BuildVars.LOGS_ENABLED = !BuildVars.LOGS_ENABLED;
+                        BuildVars.setLogsEnabled(!BuildVars.LOGS_ENABLED);
                         ApplicationLoader.applicationContext.getSharedPreferences("systemConfig", Context.MODE_PRIVATE).edit().putBoolean("logsEnabled", BuildVars.LOGS_ENABLED).commit();
                         BulletinFactory.of(LoginActivity.this).createSimpleBulletin(R.raw.chats_infotip, BuildVars.LOGS_ENABLED ? "Logs enabled." : "Logs disabled.").show();
                         if (BuildVars.LOGS_ENABLED) {
@@ -3182,9 +3182,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     }
                     if (settings.logout_tokens == null) {
                         settings.logout_tokens = new ArrayList<>();
-                    }
-                    if (BuildVars.DEBUG_VERSION) {
-                        FileLog.d("login token to check " + new String(loginTokens.get(i).future_auth_token, StandardCharsets.UTF_8));
                     }
                     settings.logout_tokens.add(loginTokens.get(i).future_auth_token);
                     if (settings.logout_tokens.size() >= 20) {
@@ -10415,7 +10412,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             purpose.phone_number = phone;
                             purpose.premium_days = premium_days;
 
-                            FileLog.d("LoginBilling found \"" + product + "\" product, with currency=" + purpose.currency + " amount=" + purpose.amount + "; phone=" + phone + ", phone_code_hash=" + phoneHash);
+                            FileLog.d("LoginBilling product is available, currency=" + purpose.currency + " amount=" + purpose.amount);
 
                             final TLRPC.TL_payments_canPurchaseStore req = new TLRPC.TL_payments_canPurchaseStore();
                             req.purpose = purpose;

@@ -16,6 +16,7 @@ def officialCode = APP_VERSION_CODE
 def keystorePwd = null
 def alias = null
 def pwd = null
+def keystoreFilePath = null
 
 Properties properties
 def base64 = System.getenv('LOCAL_PROPERTIES')
@@ -31,11 +32,13 @@ if (properties != null) {
     keystorePwd = properties.getProperty('KEYSTORE_PASS')
     alias = properties.getProperty('ALIAS_NAME')
     pwd = properties.getProperty('ALIAS_PASS')
+    keystoreFilePath = properties.getProperty('KEYSTORE_FILE')
 }
 
 keystorePwd = keystorePwd ?: System.getenv('KEYSTORE_PASS')
 alias = alias ?: System.getenv('ALIAS_NAME')
 pwd = pwd ?: System.getenv('ALIAS_PASS')
+keystoreFilePath = keystoreFilePath ?: System.getenv('KEYSTORE_FILE')
 
 def nativeTarget = System.getenv('NATIVE_TARGET') ?: ''
 
@@ -133,7 +136,9 @@ android {
 
     signingConfigs {
         release {
-            storeFile project.file('release.keystore')
+            if (keystoreFilePath != null && !keystoreFilePath.isBlank()) {
+                storeFile file(keystoreFilePath)
+            }
             storePassword keystorePwd
             keyAlias alias
             keyPassword pwd
@@ -150,7 +155,7 @@ android {
             versionNameSuffix = '-krossgram-debug'
             resValue 'string', 'krossgram_application_id', "${APP_PACKAGE}.debug"
             resValue 'string', 'krossgram_account_type', "${APP_PACKAGE}.debug"
-            signingConfig = signingConfigs.release
+            signingConfig = signingConfigs.debug
         }
 
         staging {

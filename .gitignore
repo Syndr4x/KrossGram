@@ -11,6 +11,9 @@ obj/
 local.properties
 *.keystore
 *.jks
+*.p12
+*.pfx
+*.dpapi
 keystore.properties
 signing.properties
 TMessagesProj/.cxx/

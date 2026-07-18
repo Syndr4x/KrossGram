@@ -52,19 +52,40 @@ TELEGRAM_APP_HASH=replace_with_your_own_api_hash
 основы; перед распространением KrossGram необходимо указать собственные
 Telegram API-реквизиты.
 
-`local.properties`, `*.keystore`, `*.jks`, `keystore.properties` и
-`signing.properties` исключены из Git. Release-ключ не создавался и
-release-подпись не настраивалась. Для контрольной debug-сборки использован
-отдельный стандартный Android Debug keystore вне репозитория:
-`C:\Dev\DebugSigning\debug.keystore`.
+`local.properties`, `*.keystore`, `*.jks`, `*.p12`, `*.pfx`, `*.dpapi`,
+`keystore.properties` и `signing.properties` исключены из Git. Для
+контрольной debug-сборки используется стандартный Android Debug keystore вне
+репозитория: `C:\Dev\DebugSigning\debug.keystore`.
 
-В исходной истории NagramX уже отслеживается публичный файл
-`TMessagesProj/release.keystore`. Он сохранён без изменений для контрольной
-сборки основы, но не использовался и не является release-ключом KrossGram.
-Правила `.gitignore` защищают новые неотслеживаемые ключи, но намеренно не
-переписывают upstream-историю. Собственный приватный release-ключ KrossGram
-нужно хранить вне репозитория и создавать только после отдельного
-подтверждения владельца проекта.
+Публичный upstream-файл `TMessagesProj/release.keystore` удалён из рабочей
+ветки: известный всем ключ нельзя использовать для подписания официальных
+выпусков. Приватный release-ключ KrossGram хранится вне репозитория. Gradle
+получает путь и реквизиты подписи только через переменные окружения
+`KEYSTORE_FILE`, `KEYSTORE_PASS`, `ALIAS_NAME` и `ALIAS_PASS`. Их запрещено
+записывать в `local.properties`, журнал сборки или GitHub Actions без
+отдельно настроенного защищённого хранилища секретов.
+
+Официальный сертификат подписи KrossGram имеет SHA-256 fingerprint:
+
+```text
+BE:B7:A5:01:01:7D:D9:64:C2:61:B7:C9:60:52:D9:F6:69:7E:9C:D7:D3:B8:5F:E2:CB:3F:7A:24:D8:3F:34:34
+```
+
+На доверенной Windows-машине локальный сценарий
+`C:\Dev\KrossGramSecrets\Build-KrossGramRelease.ps1` расшифровывает реквизиты
+средствами DPAPI только для текущего пользователя, передаёт их процессу
+Gradle и очищает переменные окружения после сборки. Сам сценарий, DPAPI-файл
+и keystore не являются частью репозитория.
+
+## Команда release-сборки
+
+```powershell
+& 'C:\Dev\KrossGramSecrets\Build-KrossGramRelease.ps1'
+```
+
+Для переноса подписи на другую машину нужен отдельный зашифрованный офлайн-
+бэкап keystore и пароля: DPAPI-файл привязан к текущей учётной записи Windows.
+Потеря release-ключа сделает обновление уже опубликованного APK невозможным.
 
 ## Команда debug-сборки
 
@@ -288,3 +309,48 @@ APK полностью совпадают с project asset по SHA-256.
 - `zipalign` и подпись Android Debug проверены успешно.
 - Повторная установка через ADB завершилась `Success`.
 - После установки KrossGram запущен, процесс приложения остался активен.
+
+## Security baseline и release-подпись
+
+Этап завершён 18 июля 2026 года. В release-сборке отключены Android backup и
+cleartext HTTP, удалён облачный `BackupAgent`, исключены чувствительные логи
+авторизации, а runtime-переключатель логов больше не может включить debug-режим
+в release. Debug-сборка подписывается стандартным debug-ключом, release — только
+внешним приватным RSA-4096 ключом KrossGram. Публичный upstream-keystore удалён.
+
+Первый полный release-проход обнаружил оставшиеся импорт и вызов удалённого
+`BackupAgent` в `LaunchActivity` и корректно завершился `BUILD FAILED`. После
+удаления обеих ссылок повторная полная ARM64 release-сборка завершилась:
+
+```text
+BUILD SUCCESSFUL in 7m 42s
+51 actionable tasks: 16 executed, 35 up-to-date
+```
+
+Журналы хранятся вне репозитория:
+
+- `C:\Dev\BuildLogs\krossgram-security-release-assemble.log` — исходная ошибка компиляции;
+- `C:\Dev\BuildLogs\krossgram-security-release-assemble-2.log` — успешная сборка.
+
+Проверенный APK:
+
+```text
+C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1254)-arm64-v8a.apk
+```
+
+- Размер: `52 440 797` байт.
+- SHA-256: `9F482DD5E2C85EA577A0DB5DBABF3A59DA3451ACE2BF939D8CDAAA253DF90664`.
+- Package: `com.krossgram.messenger`, версия `12.8.1 (1254)`, ABI `arm64-v8a`.
+- `zipalign -c -P 16 -v 4`: `Verification successful`.
+- `apksigner verify --verbose --print-certs`: одна подпись APK Signature Scheme v2,
+  RSA-4096, fingerprint совпадает с документированным сертификатом KrossGram.
+- В скомпилированном manifest: `allowBackup=false`, `usesCleartextTraffic=false`,
+  `debuggable` и `backupAgent` отсутствуют.
+- В скомпилированной network security policy: `cleartextTrafficPermitted=false`.
+- В APK и журналах отсутствуют release-пароли; файлы ключа, DPAPI и
+  `local.properties` не упакованы.
+
+Установка release-пакета на физический Xiaomi `2510ERA8BG` завершилась строкой
+`Success`. Холодный запуск `LaunchActivity` вернул `Status: ok`; процесс остался
+активен, activity стала `topResumedActivity`, а установленные package flags не
+содержат `DEBUGGABLE`. Debug-пакет и его данные при этом сохранены отдельно.

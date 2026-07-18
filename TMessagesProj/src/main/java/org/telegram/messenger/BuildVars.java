@@ -8,8 +8,6 @@
 
 package org.telegram.messenger;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Build;
 
 import com.android.billingclient.api.ProductDetails;
@@ -18,7 +16,7 @@ import java.util.Objects;
 
 public class BuildVars {
 
-    public static boolean DEBUG_VERSION = BuildConfig.BUILD_TYPE.equals("debug");
+    public static final boolean DEBUG_VERSION = BuildConfig.BUILD_TYPE.equals("debug");
     public static boolean LOGS_ENABLED = false;
     public static boolean DEBUG_PRIVATE_VERSION = false;
     public static boolean USE_CLOUD_STRINGS = true;
@@ -49,8 +47,7 @@ public class BuildVars {
         APP_ID = BuildConfig.APP_ID;
         APP_HASH = BuildConfig.APP_HASH;
         if (ApplicationLoader.applicationContext != null) {
-            SharedPreferences sharedPreferences = ApplicationLoader.applicationContext.getSharedPreferences("systemConfig", Context.MODE_PRIVATE);
-            LOGS_ENABLED = DEBUG_VERSION || sharedPreferences.getBoolean("logsEnabled", DEBUG_VERSION);
+            LOGS_ENABLED = DEBUG_VERSION;
             if (LOGS_ENABLED) {
                 final Thread.UncaughtExceptionHandler pastHandler = Thread.getDefaultUncaughtExceptionHandler();
                 Thread.setDefaultUncaughtExceptionHandler((thread, exception) -> {
@@ -61,6 +58,10 @@ public class BuildVars {
                 });
             }
         }
+    }
+
+    public static void setLogsEnabled(boolean enabled) {
+        LOGS_ENABLED = DEBUG_VERSION && enabled;
     }
 
     public static boolean useInvoiceBilling() {
