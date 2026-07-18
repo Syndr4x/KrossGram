@@ -96,6 +96,12 @@ import androidx.recyclerview.widget.LinearSmoothScrollerCustom;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
+import com.krossgram.settings.KrossGramSettings;
+import com.krossgram.ui.KrossGramDialogCardsDecoration;
+import com.krossgram.ui.KrossGramDialogsBackground;
+import com.krossgram.ui.KrossGramFloatingButton;
+import com.krossgram.ui.KrossGramHomeChrome;
+import com.krossgram.ui.KrossGramHomeDeckView;
 import com.radolyn.ayugram.utils.LastSeenHelper;
 
 import org.telegram.messenger.AccountInstance;
@@ -520,6 +526,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private boolean storyHintShown;
     private FragmentFloatingButton floatingButton3;
     private FragmentFloatingButton floatingButtonStories;
+    private KrossGramHomeDeckView krossGramHomeDeck;
     private ChatAvatarContainer avatarContainer;
     private int undoViewIndex;
     private UndoView[] undoView = new UndoView[2];
@@ -3211,6 +3218,25 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     private CharSequence actionBarTitleNax;
 
+    private boolean isKrossGramHomeShell() {
+        return initialDialogsType == DIALOGS_TYPE_DEFAULT
+                && !onlySelect
+                && folderId == 0
+                && TextUtils.isEmpty(searchString);
+    }
+
+    private void openKrossGramSearch() {
+        if (fragmentSearchField == null || fragmentSearchFieldWatcher == null) {
+            return;
+        }
+        showSearch(true, false, true);
+        fragmentSearchFieldWatcher.toggleSearch(true);
+        AndroidUtilities.runOnUIThread(() -> {
+            fragmentSearchField.editText.requestFocus();
+            AndroidUtilities.showKeyboard(fragmentSearchField.editText);
+        }, 100);
+    }
+
     @Override
     public View createView(final Context context) {
         searching = false;
@@ -3234,32 +3260,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         ActionBarMenu menu = actionBar.createMenu();
         searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);
-        searchItem.setOnClickListener(v -> {
-            showSearch(true, false, true);
-            fragmentSearchFieldWatcher.toggleSearch(true);
-            AndroidUtilities.runOnUIThread(() -> {
-                fragmentSearchField.editText.requestFocus();
-                AndroidUtilities.showKeyboard(fragmentSearchField.editText);
-            }, 100);
-
-            /*
-            AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.playTogether(ObjectAnimator.ofFloat(this, SCROLL_Y, hasStories ? -dp(DialogStoriesCell.HEIGHT_IN_DP) : 0));
-            animatorSet.setInterpolator(CubicBezierInterpolator.DEFAULT);
-            animatorSet.setDuration(250);
-            animatorSet.addListener(new AnimatorListenerAdapter() {
-                @Override
-                public void onAnimationEnd(Animator animation) {
-                    super.onAnimationEnd(animation);
-                    showSearch(true, false, true);
-                    fragmentSearchFieldWatcher.toggleSearch(true);
-                    fragmentSearchField.editText.requestFocus();
-                    AndroidUtilities.showKeyboard(fragmentSearchField.editText);
-                }
-            });
-            animatorSet.start();
-            */
-        });
+        searchItem.setOnClickListener(v -> openKrossGramSearch());
         if (initialDialogsType == DIALOGS_TYPE_ADD_USERS_TO || isArchive() && getDialogsArray(currentAccount, initialDialogsType, folderId, false).isEmpty()) {
             searchItem.setVisibility(View.GONE);
         }
@@ -3560,6 +3561,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             if (folderId == 0) {
                 actionBar.setSupportsHolidayImage(true);
             }
+        }
+        if (isKrossGramHomeShell()) {
+            actionBar.setTitle(actionBarTitleNax = getString(R.string.KrossGramHomeTitle), statusDrawable);
+            actionBar.setSubtitle(getString(R.string.KrossGramHomeSubtitle));
+            KrossGramHomeChrome.styleActionBar(actionBar, resourceProvider);
         }
         //if (!onlySelect || initialDialogsType == DIALOGS_TYPE_FORWARD) {
             actionBar.setAddToContainer(false);
@@ -4097,6 +4103,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         ContentView contentView = new ContentView(context);
         fragmentView = contentView;
+        if (isKrossGramHomeShell()) {
+            contentView.setBackground(new KrossGramDialogsBackground(resourceProvider));
+        }
 
         viewPositionWatcher = new ViewPositionWatcher(contentView);
         iBlur3FactoryFrostedLiquidGlass.setSourceRootView(viewPositionWatcher, contentView);
@@ -4152,6 +4161,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             viewPage.listView.setAnimateEmptyView(true, RecyclerListView.EMPTY_VIEW_ANIMATION_TYPE_ALPHA);
             viewPage.listView.setClipToPadding(false);
             viewPage.listView.setPivotY(0);
+            if (isKrossGramHomeShell()) {
+                viewPage.listView.addItemDecoration(new KrossGramDialogCardsDecoration(resourceProvider));
+            }
             if (initialDialogsType == DIALOGS_TYPE_BOT_REQUEST_PEER) {
                 viewPage.listView.setBackgroundColor(getThemedColor(Theme.key_windowBackgroundGray));
             }
@@ -4820,7 +4832,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         floatingButtonStories.setOnClickListener(v -> openStoriesRecorder());
         contentView.addView(floatingButtonStories, FragmentFloatingButton.createSubButtonLayoutParams());
 
-        floatingButton3 = new FragmentFloatingButton(context, resourceProvider);
+        floatingButton3 = isKrossGramHomeShell()
+                ? new KrossGramFloatingButton(context, resourceProvider)
+                : new FragmentFloatingButton(context, resourceProvider);
         contentView.addView(floatingButton3, FragmentFloatingButton.createDefaultLayoutParams());
         floatingButton3.setOnClickListener(v -> {
             if (parentLayout != null && parentLayout.isInPreviewMode()) {
@@ -4892,6 +4906,42 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             topPanelLayoutBackground.setPadding(dp(7));
             topPanelLayout.setPadding(dp(11), dp(21), dp(11), dp(21));
             topPanelLayout.setBlurredBackground(topPanelLayoutBackground);
+
+            if (isKrossGramHomeShell()) {
+                TLRPC.User currentUser = UserConfig.getInstance(currentAccount).getCurrentUser();
+                String firstName = currentUser == null ? "" : UserObject.getFirstName(currentUser);
+                if (TextUtils.isEmpty(firstName)) {
+                    firstName = getString(R.string.KrossGramHomeFallbackName);
+                }
+                CharSequence greeting = context.getString(R.string.KrossGramHomeDeckGreeting, firstName);
+                krossGramHomeDeck = new KrossGramHomeDeckView(
+                        context,
+                        resourceProvider,
+                        greeting,
+                        new KrossGramHomeDeckView.Listener() {
+                            @Override
+                            public void onSearch() {
+                                openKrossGramSearch();
+                            }
+
+                            @Override
+                            public void onSavedMessages() {
+                                Bundle args = new Bundle();
+                                args.putLong("user_id", getUserConfig().getClientUserId());
+                                presentFragment(new ChatActivity(args));
+                            }
+
+                            @Override
+                            public void onSettings() {
+                                presentFragment(new KrossGramSettings());
+                            }
+                        }
+                );
+                topPanelLayout.addView(krossGramHomeDeck, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 88));
+                topPanelLayout.setPriority(krossGramHomeDeck, 10);
+                topPanelLayout.setDebugName(krossGramHomeDeck, "KrossGram Fox Deck");
+                topPanelLayout.setViewVisible(krossGramHomeDeck, true, false);
+            }
 
             fragmentLocationContextViewWrapper = new FrameLayout(context);
             topPanelLayout.addView(fragmentLocationContextViewWrapper);

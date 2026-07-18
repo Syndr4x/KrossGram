@@ -19,4 +19,10 @@
     <string name="KrossGramExperimentalMaster">Включить эксперименты KrossGram</string>
     <string name="KrossGramAdvancedExperiments">Расширенные экспериментальные настройки</string>
     <string name="KrossGramExperimentalInfo">Этот переключатель открывает будущие незавершённые функции KrossGram и по умолчанию выключен. Стабильные настройки работают независимо.</string>
+    <string name="KrossGramHomeTitle">KROSSGRAM</string>
+    <string name="KrossGramHomeSubtitle">FOX DECK // ТВОЙ СИГНАЛ</string>
+    <string name="KrossGramHomeDeckEyebrow">KROSSGRAM // ЛИСЬЯ СЕТЬ</string>
+    <string name="KrossGramHomeDeckGreeting">С возвращением, %1$s</string>
+    <string name="KrossGramHomeDeckLive">В СЕТИ</string>
+    <string name="KrossGramHomeFallbackName">лис</string>
 </resources>

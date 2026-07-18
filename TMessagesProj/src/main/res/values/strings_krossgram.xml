@@ -19,4 +19,10 @@
     <string name="KrossGramExperimentalMaster">Enable KrossGram experiments</string>
     <string name="KrossGramAdvancedExperiments">Advanced experimental settings</string>
     <string name="KrossGramExperimentalInfo">This switch gates future unfinished KrossGram features and is disabled by default. Stable settings remain available independently.</string>
+    <string name="KrossGramHomeTitle">KROSSGRAM</string>
+    <string name="KrossGramHomeSubtitle">FOX DECK // YOUR SIGNAL</string>
+    <string name="KrossGramHomeDeckEyebrow">KROSSGRAM // FOX NETWORK</string>
+    <string name="KrossGramHomeDeckGreeting">Welcome back, %1$s</string>
+    <string name="KrossGramHomeDeckLive">LIVE</string>
+    <string name="KrossGramHomeFallbackName">fox</string>
 </resources>

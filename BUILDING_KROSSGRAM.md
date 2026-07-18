@@ -402,6 +402,48 @@ C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1254)
 `DEBUGGABLE`. Установленный `base.apk` извлечён с устройства; его размер и
 SHA-256 полностью совпадают с локальным release APK.
 
+## Fox Deck: первый этап полного редизайна, release 1256
+
+Домашняя оболочка списка диалогов переработана отдельными компонентами пакета
+`com.krossgram.ui`. Добавлены брендированный action bar, интерактивная Fox Deck,
+фон с оранжевым свечением и паттерном, карточное оформление диалогов и новый
+squircle-FAB. Быстрые кнопки используют существующие действия Telegram:
+поиск, «Избранное» и экран настроек KrossGram.
+
+Проверочная компиляция Java/resource-модуля завершилась:
+
+```text
+BUILD SUCCESSFUL in 6m 51s
+10 actionable tasks: 2 executed, 8 up-to-date
+```
+
+После исправления трёх несовместимых method reference полная подписанная ARM64
+release-сборка завершилась:
+
+```text
+BUILD SUCCESSFUL in 6m 37s
+51 actionable tasks: 20 executed, 31 up-to-date
+```
+
+Журналы находятся вне репозитория:
+
+- `C:\Dev\BuildLogs\krossgram-1256-ui-compile-2.log`;
+- `C:\Dev\BuildLogs\krossgram-1256-ui-release.log`.
+
+Проверенный APK:
+
+```text
+C:\Dev\KrossGram\TMessagesProj\build\outputs\apk\release\KrossGram-v12.8.1(1256)-arm64-v8a.apk
+```
+
+- Размер: `52 448 845` байт.
+- SHA-256: `ABF67F5E72528F1CE9A0E73B51B8C0CC2D7A068FE79136D07C4A75C0F4CACA35`.
+- Package: `com.krossgram.messenger`, версия `12.8.1 (1256)`, ABI `arm64-v8a`.
+- Подпись: APK Signature Scheme v2, прежний RSA-4096 сертификат KrossGram.
+- `zipalign`: `Verification successful`.
+- Manifest сохраняет `allowBackup=false`, `usesCleartextTraffic=false` и не
+  содержит флаг `DEBUGGABLE`.
+
 ## Возврат расширенных настроек в release 1255
 
 В версии `1255` убрана принудительная release-блокировка экспериментальных
