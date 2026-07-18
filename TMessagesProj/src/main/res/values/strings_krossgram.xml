@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AppIconKrossGramFox">KrossGram Fox</string>
+    <string name="KrossGramSettings">KrossGram Settings</string>
+    <string name="KrossGramAboutIdentity">Independent Telegram client</string>
+    <string name="KrossGramAboutIdentityValue">Not affiliated with Telegram</string>
+    <string name="KrossGramBasedOn">Based on NagramX</string>
+    <string name="KrossGramSourceCode">Upstream source code</string>
+    <string name="KrossGramLicense">Open-source license</string>
+    <string name="KrossGramTheme">Fox Black theme</string>
+    <string name="KrossGramAppearance">Appearance and interface</string>
+    <string name="KrossGramPrivacy">Privacy and local history</string>
+    <string name="KrossGramChatFeatures">Chats and messages</string>
+    <string name="KrossGramDebug">Experimental features</string>
+    <string name="KrossGramAdvancedSettings">All advanced settings</string>
+    <string name="KrossGramArchitectureInfo">KrossGram settings are grouped by category and stored locally. Existing NagramX controls remain available under advanced settings.</string>
+    <string name="KrossGramLocalMessageHistory">Local message history</string>
+    <string name="KrossGramPrivacyInfo">Local history controls are experimental and disabled by default. KrossGram does not bypass secret-chat or one-time-media protections.</string>
+    <string name="KrossGramExperimentalMaster">Enable KrossGram experiments</string>
+    <string name="KrossGramAdvancedExperiments">Advanced experimental settings</string>
+    <string name="KrossGramExperimentalInfo">This switch gates future unfinished KrossGram features and is disabled by default. Stable settings remain available independently.</string>
+</resources>

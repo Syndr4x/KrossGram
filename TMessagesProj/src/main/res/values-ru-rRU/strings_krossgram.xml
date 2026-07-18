@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AppIconKrossGramFox">Лиса KrossGram</string>
+    <string name="KrossGramSettings">Настройки KrossGram</string>
+    <string name="KrossGramAboutIdentity">Независимый клиент Telegram</string>
+    <string name="KrossGramAboutIdentityValue">Не связан с компанией Telegram</string>
+    <string name="KrossGramBasedOn">Основан на NagramX</string>
+    <string name="KrossGramSourceCode">Исходный код основы</string>
+    <string name="KrossGramLicense">Открытая лицензия</string>
+    <string name="KrossGramTheme">Тема Fox Black</string>
+    <string name="KrossGramAppearance">Внешний вид и интерфейс</string>
+    <string name="KrossGramPrivacy">Приватность и локальная история</string>
+    <string name="KrossGramChatFeatures">Чаты и сообщения</string>
+    <string name="KrossGramDebug">Экспериментальные функции</string>
+    <string name="KrossGramAdvancedSettings">Все расширенные настройки</string>
+    <string name="KrossGramArchitectureInfo">Настройки KrossGram сгруппированы по категориям и хранятся локально. Существующие параметры NagramX доступны в расширенных настройках.</string>
+    <string name="KrossGramLocalMessageHistory">Локальная история сообщений</string>
+    <string name="KrossGramPrivacyInfo">Локальная история экспериментальна и по умолчанию отключена. KrossGram не обходит защиту секретных чатов и одноразовых медиа.</string>
+    <string name="KrossGramExperimentalMaster">Включить эксперименты KrossGram</string>
+    <string name="KrossGramAdvancedExperiments">Расширенные экспериментальные настройки</string>
+    <string name="KrossGramExperimentalInfo">Этот переключатель открывает будущие незавершённые функции KrossGram и по умолчанию выключен. Стабильные настройки работают независимо.</string>
+</resources>
