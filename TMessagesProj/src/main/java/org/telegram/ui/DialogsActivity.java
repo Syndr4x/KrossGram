@@ -3303,6 +3303,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             }
         };
         fragmentSearchField.setPadding(dp(4), dp(4), dp(4), dp(4));
+        if (isKrossGramHomeShell()) {
+            fragmentSearchField.setSectionBackground();
+        }
         fragmentSearchField.setPivotX(0);
         fragmentSearchField.setPivotY(0);
         if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
@@ -4904,16 +4907,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
             topPanelLayoutBackground.setRadius(dp(24));
             topPanelLayoutBackground.setPadding(dp(7));
-            topPanelLayout.setPadding(dp(11), dp(21), dp(11), dp(21));
+            if (isKrossGramHomeShell()) {
+                topPanelLayout.setPadding(dp(11), dp(17), dp(11), dp(25));
+            } else {
+                topPanelLayout.setPadding(dp(11), dp(21), dp(11), dp(21));
+            }
             topPanelLayout.setBlurredBackground(topPanelLayoutBackground);
 
             if (isKrossGramHomeShell()) {
-                TLRPC.User currentUser = UserConfig.getInstance(currentAccount).getCurrentUser();
-                String firstName = currentUser == null ? "" : UserObject.getFirstName(currentUser);
-                if (TextUtils.isEmpty(firstName)) {
-                    firstName = getString(R.string.KrossGramHomeFallbackName);
-                }
-                CharSequence greeting = context.getString(R.string.KrossGramHomeDeckGreeting, firstName);
+                CharSequence greeting = context.getString(R.string.KrossGramHomeDeckGreeting);
                 krossGramHomeDeck = new KrossGramHomeDeckView(
                         context,
                         resourceProvider,

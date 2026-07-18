@@ -22,7 +22,7 @@
     <string name="KrossGramHomeTitle">KROSSGRAM</string>
     <string name="KrossGramHomeSubtitle">FOX DECK // YOUR SIGNAL</string>
     <string name="KrossGramHomeDeckEyebrow">KROSSGRAM // FOX NETWORK</string>
-    <string name="KrossGramHomeDeckGreeting">Welcome back, %1$s</string>
+    <string name="KrossGramHomeDeckGreeting">Welcome back</string>
     <string name="KrossGramHomeDeckLive">LIVE</string>
     <string name="KrossGramHomeFallbackName">fox</string>
 </resources>
